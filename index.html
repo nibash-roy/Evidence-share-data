@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>CCTV Ticket Tracking Portal</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2f7;
+text-align:center;
+}
+
+h2{
+background:#2d4b8c;
+color:white;
+padding:15px;
+}
+
+input{
+padding:10px;
+width:260px;
+margin:10px;
+font-size:15px;
+}
+
+button{
+padding:10px 20px;
+background:#2d4b8c;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:90%;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+font-size:14px;
+}
+
+th{
+background:#2d4b8c;
+color:white;
+width:250px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>CCTV Ticket Tracking Portal</h2>
+
+<input type="text" id="ticket" placeholder="Search by Ticket ID">
+
+<input type="text" id="awb" placeholder="Search by AWB">
+
+<br>
+
+<button onclick="searchData()">Search</button>
+
+<div id="result"></div>
+
+<script>
+
+async function searchData(){
+
+let ticket=document.getElementById("ticket").value.trim();
+let awb=document.getElementById("awb").value.trim();
+
+let url="https://opensheet.elk.sh/1WkGNGVohfXJok-VIUZJ6AR6s9eaQZlJBByRjAg0WetM/Evidence%20data%20shared%20on%20kapture%20record";
+
+let res=await fetch(url);
+let data=await res.json();
+
+let result=data.find(row =>
+row["ticket Id"]==ticket ||
+row["AWB"]==awb
+);
+
+if(!result){
+
+document.getElementById("result").innerHTML="<h3>No Record Found</h3>";
+return;
+
+}
+
+document.getElementById("result").innerHTML=`
+
+<table>
+
+<tr><th>Ticket ID</th><td>${result["ticket Id"]}</td></tr>
+<tr><th>Ticket Received Date</th><td>${result["Ticket Received Date"]}</td></tr>
+<tr><th>CCTV footage Shared or Not</th><td>${result["CCTV footage Shared or Not"]}</td></tr>
+<tr><th>Updated By</th><td>${result["Updated By"]}</td></tr>
+<tr><th>Ticket reverted Date</th><td>${result["Ticket reverted Date"]}</td></tr>
+<tr><th>Duration</th><td>${result["Duration"]}</td></tr>
+<tr><th>AWB</th><td>${result["AWB"]}</td></tr>
+<tr><th>Shipment Value</th><td>${result["Shipment Value"]}</td></tr>
+<tr><th>Vehicle TS</th><td>${result["Vehicle TS"]}</td></tr>
+<tr><th>Shortage TS</th><td>${result["Shortage TS"]}</td></tr>
+<tr><th>Shortage Type</th><td>${result["Shortage Type"]}</td></tr>
+<tr><th>Bag ID</th><td>${result["Bag ID"]}</td></tr>
+<tr><th>Trip ID</th><td>${result["Trip ID"]}</td></tr>
+<tr><th>Movement</th><td>${result["Movement"]}</td></tr>
+<tr><th>Marked</th><td>${result["Marked"]}</td></tr>
+<tr><th>Marked Leg</th><td>${result["Marked Leg"]}</td></tr>
+<tr><th>Assigned</th><td>${result["Assigned"]}</td></tr>
+<tr><th>Assigned Leg</th><td>${result["Assigned Leg"]}</td></tr>
+<tr><th>Evidence</th><td>${result["Evidence"]}</td></tr>
+<tr><th>Received date</th><td>${result["Received date"]}</td></tr>
+<tr><th>Reverted date</th><td>${result["Reverted date"]}</td></tr>
+<tr><th>CCTV team Remarks</th><td>${result["CCTV team Remarks"]}</td></tr>
+<tr><th>Remarks</th><td>${result["Remarks"]}</td></tr>
+<tr><th>Ticket status</th><td>${result["Ticket status"]}</td></tr>
+
+</table>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
